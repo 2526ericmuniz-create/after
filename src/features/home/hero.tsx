@@ -39,10 +39,10 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
             <span className="h-2 w-2 rounded-full bg-tropical" />
             Barcelona · <span className="font-medium text-white first-letter:uppercase">{fmtDate(now, { weekday: "long", day: "numeric", month: "long" })}</span>
           </p>
-          <h1 className="mt-6 font-display text-[12.5vw] font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="mt-6 font-display text-[12.5vw] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[4.6rem]">
             Qué hay
             <br />
-            esta <span className="text-brand">noche</span>
+            esta <span className="text-tropical">noche</span>
           </h1>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-white/75">
             La agenda de las discotecas de Barcelona, día a día. Filtra por estilo y barrio, guarda tus planes y mira dónde queda cada club.

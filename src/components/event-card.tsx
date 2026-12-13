@@ -36,7 +36,7 @@ export function EventCard({ e, now, size = "md" }: { e: EventItem; now?: Date; s
           <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-accent">
             {fmtEventDate(e.starts_at)} · {fmtTime(e.starts_at)}
           </p>
-          <h3 className={cn("mt-1 font-display transition-colors group-hover:text-accent", size === "lg" ? "text-3xl" : "text-[22px]")}>{e.title}</h3>
+          <h3 className={cn("mt-1 font-display transition-colors group-hover:text-accent", size === "lg" ? "text-2xl sm:text-3xl" : "text-lg sm:text-[20px]")}>{e.title}</h3>
           <p className="mt-1 text-sm text-muted">
             {e.clubData.name} · {e.clubData.district} · {e.categoryData.name}
           </p>
@@ -58,7 +58,7 @@ export function AgendaRow({ e, now }: { e: EventItem; now?: Date }) {
         <Cover photo={e.photo} hue={e.hue} className="aspect-[3/2] w-full rounded-lg" />
       </Link>
       <div className="min-w-0">
-        <Link href={routes.event(e.slug)} className="block truncate font-display text-lg transition-colors after:absolute after:inset-0 group-hover:text-accent sm:text-xl">
+        <Link href={routes.event(e.slug)} className="block truncate font-display text-[15px] font-semibold tracking-[-0.02em] transition-colors after:absolute after:inset-0 group-hover:text-accent sm:text-lg">
           {e.title}
         </Link>
         <p className="flex items-center gap-2 truncate text-sm text-muted">
@@ -80,7 +80,7 @@ export function Agenda({ events, now }: { events: EventItem[]; now?: Date }) {
       {groupByNight(events).map((g) => (
         <section key={g.ymd} aria-label={g.label}>
           <h3 className="mb-2 flex items-baseline justify-between border-b border-line pb-2">
-            <span className="font-display text-2xl first-letter:uppercase">{g.label}</span>
+            <span className="font-display text-lg first-letter:uppercase sm:text-2xl">{g.label}</span>
             <span className="text-sm text-muted">{g.items.length} {g.items.length === 1 ? "evento" : "eventos"}</span>
           </h3>
           <ul>{g.items.map((e) => <AgendaRow key={e.slug} e={e} now={now} />)}</ul>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Figtree, JetBrains_Mono, Unbounded } from "next/font/google";
 import { BottomNav, TopNav } from "@/components/nav";
-import { Logo } from "@/components/logo";
+import { Wordmark } from "@/components/logo";
 import { SITE, routes } from "@/config/site";
 import "./globals.css";
 
@@ -39,19 +39,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
           <TopNav />
           <main className="flex-1 pb-28 lg:pb-0">{children}</main>
-          <footer className="border-t border-line bg-surface">
-            <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto]">
-              <div className="space-y-3">
-                <Logo />
-                <p className="max-w-sm text-sm text-muted">La agenda de la noche de {SITE.city}. Versión de demostración: los locales y eventos no son reales.</p>
+          <footer className="bg-night text-white">
+            <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-16 sm:px-6 md:grid-cols-[1fr_auto]">
+              <div className="space-y-4">
+                <Wordmark height={44} className="text-white" />
+                <p className="max-w-sm text-[15px] leading-relaxed text-white/65">La agenda de la noche de {SITE.city}. Versión de demostración: los locales y eventos no son reales.</p>
               </div>
-              <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm text-muted" aria-label="Pie de página">
+              <nav className="grid grid-cols-2 gap-x-12 gap-y-2.5 text-[15px] text-white/70" aria-label="Pie de página">
                 {FOOTER_LINKS.map(([href, label]) => (
-                  <Link key={href} href={href} className="hover:text-accent">{label}</Link>
+                  <Link key={href} href={href} className="hover:text-tropical">{label}</Link>
                 ))}
               </nav>
             </div>
-            <p className="border-t border-line px-4 py-4 text-center text-xs text-faint">© 2026 AFTER · {SITE.city}</p>
+            <p className="mx-auto max-w-7xl border-t border-white/10 px-4 py-5 text-[13px] text-white/50 sm:px-6">© 2026 AFTER · {SITE.city} · Proyecto del Institut TIC de Barcelona</p>
           </footer>
           <BottomNav />
         </div>

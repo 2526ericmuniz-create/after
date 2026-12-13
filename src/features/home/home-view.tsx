@@ -26,15 +26,17 @@ export function HomeView() {
       <Ticker events={events} />
       <PageShell>
         <Tonight events={events} now={now} />
-        <Section id="proximos" n="02" title="Próximos eventos" intro="Lo siguiente en la agenda. Filtra por día, estilo y barrio en la agenda completa." more={{ href: routes.agenda(), label: "Abrir la agenda" }}>
+        <Section id="proximos" title="Próximos eventos" intro="Lo siguiente en la agenda. Filtra por día, estilo y barrio en la agenda completa." more={{ href: routes.agenda(), label: "Abrir la agenda" }}>
           <Agenda events={events.slice(0, 8)} now={now} />
         </Section>
         <Top10 events={events} />
         <Styles events={events} categories={categories} />
-        <Section id="discotecas" n="05" title="Discotecas" intro="Ambiente, acceso y próximas fechas de cada club." more={{ href: routes.map(), label: "Verlas en el mapa" }}>
+        <Section id="discotecas" title="Discotecas" intro="Ambiente, acceso y próximas fechas de cada club." more={{ href: routes.map(), label: "Verlas en el mapa" }}>
           <ClubsGrid clubs={clubs.slice(0, 4)} events={events} />
         </Section>
-        <Guide />
+      </PageShell>
+      <Guide />
+      <PageShell>
         <Faq />
       </PageShell>
     </>

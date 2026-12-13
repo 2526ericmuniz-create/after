@@ -19,7 +19,6 @@ export function Tonight({ events, now }: { events: EventItem[]; now: Date }) {
   return (
     <Section
       id="esta-noche"
-      n="01"
       title={title}
       intro={`${fmtDate(list[0].starts_at, { weekday: "long", day: "numeric", month: "long" })}. Con cuenta atrás para lo que empieza en las próximas horas.`}
       more={{ href: routes.agenda({ dia: ymd }), label: "Ver la noche completa" }}

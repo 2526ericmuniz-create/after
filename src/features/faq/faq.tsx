@@ -12,7 +12,7 @@ const FAQ: [string, string][] = [
 
 export function Faq() {
   return (
-    <Section id="faq" n="07" title="Preguntas">
+    <Section id="faq" title="Preguntas">
       <div className="divide-y divide-line rounded-2xl border border-line">
         {FAQ.map(([q, a]) => (
           <details key={q} className="group px-5">
