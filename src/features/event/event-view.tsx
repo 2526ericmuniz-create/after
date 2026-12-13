@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Cover } from "@/components/cover";
-import { AgeBadge, Badge, ButtonLink, DemoBadge, Eyebrow } from "@/components/ui";
+import { AgeBadge, Badge, ButtonLink, DemoBadge } from "@/components/ui";
 import { CalendarButton, EventFavoriteButton, ShareButton } from "@/components/interactive";
 import { EventCard } from "@/components/event-card";
 import { MiniMap } from "@/components/map-loader";
@@ -59,12 +59,26 @@ export function EventView({ slug }: { slug: string }) {
           </div>
 
           <div>
-            <Eyebrow className="text-[13px]">{fmtDate(e.starts_at, { weekday: "long", day: "numeric", month: "long" })} · {fmtTime(e.starts_at)}</Eyebrow>
-            <h1 className="mt-2 font-display text-5xl font-extrabold sm:text-6xl">{e.title}</h1>
+            <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{e.title}</h1>
             <p className="mt-3 text-lg">
               <Link href={routes.club(club.slug)} className="font-semibold text-accent hover:underline">{club.name}</Link>
               <span className="text-muted"> · {club.area}, {club.district}</span>
             </p>
+
+            <dl className="mt-6 grid grid-cols-3 overflow-hidden rounded-2xl border border-line">
+              <div className="p-4">
+                <dt className="text-[12px] font-semibold uppercase tracking-wide text-muted">Día</dt>
+                <dd className="mt-1 font-display text-lg font-bold capitalize leading-tight">{fmtDate(e.starts_at, { weekday: "short", day: "numeric", month: "short" })}</dd>
+              </div>
+              <div className="border-x border-line p-4">
+                <dt className="text-[12px] font-semibold uppercase tracking-wide text-muted">Horario</dt>
+                <dd className="mt-1 font-mono text-[15px] font-medium leading-tight tabular-nums">{fmtTime(e.starts_at)}–{fmtTime(e.ends_at)}</dd>
+              </div>
+              <div className="bg-night p-4 text-white">
+                <dt className="text-[12px] font-semibold uppercase tracking-wide text-white/70">Edad mínima</dt>
+                <dd className="mt-1 font-display text-2xl font-extrabold leading-tight text-tropical">{ageLabel(e.min_age)}</dd>
+              </div>
+            </dl>
 
             <div className="mt-6 flex flex-wrap gap-2">
               <EventFavoriteButton slug={slug} kind="saved" />
@@ -74,8 +88,6 @@ export function EventView({ slug }: { slug: string }) {
             </div>
 
             <dl className="mt-8 border-t border-line">
-              <Row k="Horario" v={`${fmtTime(e.starts_at)} – ${fmtTime(e.ends_at)}`} />
-              <Row k="Edad mínima" v={`${ageLabel(e.min_age)} años`} accent />
               <Row k="Estilo" v={e.categoryData.name} />
               <Row k="Line-up" v={e.lineup.join(" · ")} />
               <Row k="Dirección" v={club.address} />

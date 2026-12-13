@@ -1,6 +1,5 @@
 "use client";
 
-import { Agenda } from "@/components/event-card";
 import { PageShell, Section } from "@/components/section";
 import { routes } from "@/config/site";
 import { useCategories, useClubs, useNow, useUpcomingEvents } from "@/data/hooks";
@@ -12,8 +11,12 @@ import { Styles } from "@/features/styles/styles";
 import { ClubsGrid } from "@/features/clubs/clubs-grid";
 import { Guide } from "@/features/guide/guide";
 import { Faq } from "@/features/faq/faq";
+import { Week } from "@/features/week/week";
 
-/** Portada: un resumen de cada sección con enlace a su página completa. */
+/**
+ * Portada. Orden de lectura: esta noche → esta semana → buscar por estilo o barrio → lo más guardado →
+ * discotecas → guía → preguntas. Cada bloque enlaza a su página completa.
+ */
 export function HomeView() {
   const now = useNow();
   const events = useUpcomingEvents(now);
@@ -26,12 +29,10 @@ export function HomeView() {
       <Ticker events={events} />
       <PageShell>
         <Tonight events={events} now={now} />
-        <Section id="proximos" title="Próximos eventos" intro="Lo siguiente en la agenda. Filtra por día, estilo y barrio en la agenda completa." more={{ href: routes.agenda(), label: "Abrir la agenda" }}>
-          <Agenda events={events.slice(0, 8)} now={now} />
-        </Section>
+        <Week events={events} now={now} />
+        <Styles events={events} categories={categories} clubs={clubs} />
         <Top10 events={events} />
-        <Styles events={events} categories={categories} />
-        <Section id="discotecas" title="Discotecas" intro="Ambiente, acceso y próximas fechas de cada club." more={{ href: routes.map(), label: "Verlas en el mapa" }}>
+        <Section id="discotecas" title="Discotecas" intro="Ambiente, acceso y próximas fechas de cada club." more={{ href: routes.clubs(), label: "Ver todas" }}>
           <ClubsGrid clubs={clubs.slice(0, 4)} events={events} />
         </Section>
       </PageShell>

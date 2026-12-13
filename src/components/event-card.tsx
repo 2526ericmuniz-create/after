@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Cover } from "./cover";
 import { AgeBadge, DemoBadge } from "./ui";
 import { EventFavoriteButton } from "./interactive";
-import { cn, fmtEventDate, fmtTime } from "@/lib/utils";
+import { cn, fmtDate, fmtEventDate, fmtTime } from "@/lib/utils";
 import { routes } from "@/config/site";
 import { groupByNight, liveLabel } from "@/domain/night";
 import type { Club, EventItem } from "@/domain/types";
@@ -50,10 +50,13 @@ export function EventCard({ e, now, size = "md" }: { e: EventItem; now?: Date; s
 }
 
 /** Fila de agenda: hora · foto · título y local · estilo · edad · guardar. */
-export function AgendaRow({ e, now }: { e: EventItem; now?: Date }) {
+export function AgendaRow({ e, now, withDate }: { e: EventItem; now?: Date; /** Muestra el día además de la hora (listas sin agrupar por noche). */ withDate?: boolean }) {
   return (
     <li className="group relative grid grid-cols-[52px_76px_1fr_auto] items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-surface sm:grid-cols-[60px_112px_1fr_140px_52px_auto] sm:gap-5">
-      <span className="font-mono text-sm font-medium tabular-nums text-text">{fmtTime(e.starts_at)}</span>
+      <span className="flex flex-col font-mono text-sm font-medium tabular-nums text-text">
+        {withDate && <span className="text-[11.5px] font-normal capitalize text-muted">{fmtDate(e.starts_at, { weekday: "short", day: "numeric" })}</span>}
+        {fmtTime(e.starts_at)}
+      </span>
       <Link href={routes.event(e.slug)} tabIndex={-1} aria-hidden>
         <Cover photo={e.photo} hue={e.hue} className="aspect-[3/2] w-full rounded-lg" />
       </Link>

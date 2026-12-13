@@ -1,5 +1,4 @@
 import { ChevronDown } from "lucide-react";
-import { Section } from "@/components/section";
 
 const FAQ: [string, string][] = [
   ["¿Necesito crear una cuenta?", "No. Lo que guardas se queda en tu navegador y puedes borrarlo cuando quieras."],
@@ -12,10 +11,14 @@ const FAQ: [string, string][] = [
 
 export function Faq() {
   return (
-    <Section id="faq" title="Preguntas">
-      <div className="divide-y divide-line rounded-2xl border border-line">
+    <section id="faq" aria-labelledby="faq-t" className="mt-20 grid scroll-mt-24 gap-8 sm:mt-24 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
+      <div>
+        <h2 id="faq-t" className="font-display text-[1.9rem] sm:text-[2.5rem]">Preguntas</h2>
+        <p className="mt-3 max-w-xs text-[16px] leading-relaxed text-muted">Lo que más nos preguntan sobre AFTER y esta demo.</p>
+      </div>
+      <div className="divide-y divide-line border-y border-line">
         {FAQ.map(([q, a]) => (
-          <details key={q} className="group px-5">
+          <details key={q} className="group">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
               {q}
               <ChevronDown className="h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180" />
@@ -24,6 +27,6 @@ export function Faq() {
           </details>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }

@@ -6,16 +6,18 @@ import { cn } from "@/lib/utils";
  * Bloque con título. En la portada es una sección (h2); como página propia (`page`) el título es h1.
  */
 export function Section({
-  id, title, intro, children, page, more, className,
+  id, title, intro, children, page, more, className, close,
 }: {
   id?: string; n?: string; title: string; intro?: string; children: React.ReactNode; page?: boolean;
   /** Enlace "ver todo" a la página completa. */
   more?: { href: string; label: string };
   className?: string;
+  /** Sección que continúa la anterior: menos espacio encima para agruparlas. */
+  close?: boolean;
 }) {
   const H = page ? "h1" : "h2";
   return (
-    <section id={id} aria-labelledby={id ? `${id}-t` : undefined} className={cn(page ? "pt-8 sm:pt-12" : "mt-20 scroll-mt-24 sm:mt-24", className)}>
+    <section id={id} aria-labelledby={id ? `${id}-t` : undefined} className={cn(page ? "pt-8 sm:pt-12" : cn("scroll-mt-24", close ? "mt-14 sm:mt-16" : "mt-20 sm:mt-28"), className)}>
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="min-w-0">
           <H id={id ? `${id}-t` : undefined} className={cn("font-display", page ? "text-4xl sm:text-5xl" : "text-[1.9rem] sm:text-[2.5rem]")}>{title}</H>

@@ -76,9 +76,10 @@ export function AgeBadge({ age, className }: { age: number; className?: string }
   );
 }
 
-export function DemoBadge({ className }: { className?: string }) {
+/** Etiqueta DEMO. `light` para fondos claros (sobre fotos se usa la versión oscura). */
+export function DemoBadge({ className, light }: { className?: string; light?: boolean }) {
   return (
-    <Badge tone="demo" className={className}>
+    <Badge tone={light ? "default" : "demo"} className={className}>
       <span title="Datos ficticios de demostración">Demo</span>
     </Badge>
   );

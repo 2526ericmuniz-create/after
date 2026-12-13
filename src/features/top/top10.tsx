@@ -9,7 +9,7 @@ import type { EventItem } from "@/domain/types";
 
 export function Top10({ events }: { events: EventItem[] }) {
   return (
-    <Section id="top" title="Top 10" intro="Lo más guardado y visto esta semana (popularidad de demostración).">
+    <Section id="top" title="Lo más guardado" intro="Las diez fiestas que más gente ha guardado esta semana (popularidad de demostración).">
       <ol className="grid gap-x-10 gap-y-1 lg:grid-cols-2">
         {topEvents(events, 10).map((e, i) => (
           <li key={e.slug} className="group relative flex items-center gap-4 rounded-2xl px-2 py-2.5 transition-colors hover:bg-surface">

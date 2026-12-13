@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Cover } from "@/components/cover";
 import { AgeBadge, DemoBadge, EmptyState } from "@/components/ui";
 import { ClubFavoriteButton, ShareButton } from "@/components/interactive";
-import { Agenda } from "@/components/event-card";
+import { AgendaRow } from "@/components/event-card";
 import { MiniMap } from "@/components/map-loader";
 import { PageShell } from "@/components/section";
 import { routes } from "@/config/site";
@@ -25,7 +25,7 @@ export function ClubView({ slug }: { slug: string }) {
 
       <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
         <div className="order-2 lg:order-1">
-          <div className="flex gap-1.5"><AgeBadge age={c.min_age} />{c.is_demo && <DemoBadge className="border-line-strong bg-surface text-muted" />}</div>
+          <div className="flex gap-1.5"><AgeBadge age={c.min_age} />{c.is_demo && <DemoBadge light />}</div>
           <h1 className="mt-3 font-display text-6xl font-extrabold sm:text-7xl">{c.name}</h1>
           <p className="mt-2 text-[15px] text-muted">{c.area} · {c.district} · <span className="font-semibold text-text">★ {c.rating.toFixed(1)}</span> · {events.length} eventos</p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-text/85">{c.description}</p>
@@ -56,8 +56,10 @@ export function ClubView({ slug }: { slug: string }) {
       </div>
 
       <section className="mt-20">
-        <h2 className="mb-6 font-display text-4xl">Próximas fechas</h2>
-        {events.length ? <Agenda events={events} now={now} /> : <EmptyState title="Sin fechas próximas" />}
+        <h2 className="mb-4 font-display text-3xl sm:text-4xl">Próximas fechas</h2>
+        {events.length ? (
+          <ul className="divide-y divide-line border-y border-line">{events.map((e) => <AgendaRow key={e.slug} e={e} now={now} withDate />)}</ul>
+        ) : <EmptyState title="Sin fechas próximas" />}
       </section>
 
       <section className="mt-20">
