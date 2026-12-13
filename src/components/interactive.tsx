@@ -89,7 +89,7 @@ export function CalendarButton({ title, start, end, location, description, slug 
         className={buttonClass("outline", "md")}
         onClick={() => {
           const ics = [
-            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ORIVEXY NIGHTS//ES", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AFTER//ES", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
             `UID:${slug}-${stamp(start)}@orivexy-nights`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
             `SUMMARY:${esc(title)}`, `LOCATION:${esc(location)}`, `DESCRIPTION:${esc(`${description}\n${location}\n${window.location.href}`)}`,
             "END:VEVENT", "END:VCALENDAR",

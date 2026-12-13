@@ -24,29 +24,33 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
   const weekend = nextWeekendNight(now);
 
   return (
-    <section id="inicio" className="relative overflow-hidden border-b border-line">
-      {/* Brillos de marca */}
-      <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-32 top-40 h-[420px] w-[420px] rounded-full bg-tropical/15 blur-3xl" />
+    <section id="inicio" className="relative overflow-hidden bg-[linear-gradient(180deg,#160E33_0%,#22104F_55%,#3F178F_100%)] text-white">
+      {/* Cielo de noche: el mismo de la icona de AFTER */}
+      <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
+        {[[8, 14, 1.6], [22, 70, 1.1], [41, 9, 1.2], [57, 28, 0.9], [88, 12, 1.5], [94, 62, 1], [70, 86, 1.2]].map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={r} fill="#C9B6FF" opacity="0.55" />
+        ))}
+      </svg>
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-tropical/15 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-16">
         <div className="flex flex-col">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-bg/80 px-3 py-1 text-[13px] text-muted">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[13px] text-white/70">
             <span className="h-2 w-2 rounded-full bg-tropical" />
-            Barcelona · <span className="font-medium text-text first-letter:uppercase">{fmtDate(now, { weekday: "long", day: "numeric", month: "long" })}</span>
+            Barcelona · <span className="font-medium text-white first-letter:uppercase">{fmtDate(now, { weekday: "long", day: "numeric", month: "long" })}</span>
           </p>
-          <h1 className="mt-6 font-display text-[15vw] font-extrabold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-[5.4rem]">
+          <h1 className="mt-6 font-display text-[12.5vw] font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.6rem]">
             Qué hay
             <br />
             esta <span className="text-brand">noche</span>
           </h1>
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted">
+          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-white/75">
             La agenda de las discotecas de Barcelona, día a día. Filtra por estilo y barrio, guarda tus planes y mira dónde queda cada club.
           </p>
 
           <form
             role="search"
-            className="mt-8 flex max-w-xl items-center gap-2 rounded-full border border-line-strong bg-bg p-1.5 shadow-sm focus-within:border-accent focus-within:ring-4 focus-within:ring-accent-soft"
+            className="mt-8 flex max-w-xl items-center gap-2 rounded-full bg-white p-1.5 text-text shadow-lg shadow-black/20 focus-within:ring-4 focus-within:ring-tropical/40"
             onSubmit={(ev) => {
               ev.preventDefault();
               router.push(routes.agenda({ q: text.trim() }));
@@ -67,24 +71,24 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
               </Link>
             </li>
             {weekend && (
-              <li><Link href={routes.agenda({ dia: weekend })} className="inline-flex rounded-full border border-line-strong bg-bg px-3.5 py-1.5 font-medium hover:border-accent hover:text-accent">Este finde</Link></li>
+              <li><Link href={routes.agenda({ dia: weekend })} className="inline-flex rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 font-medium text-white hover:border-tropical hover:text-tropical">Este finde</Link></li>
             )}
             {categories.slice(0, 5).map((c) => (
               <li key={c.slug}>
-                <Link href={routes.agenda({ estilo: c.slug })} className="inline-flex rounded-full border border-line-strong bg-bg px-3.5 py-1.5 font-medium hover:border-accent hover:text-accent">{c.name}</Link>
+                <Link href={routes.agenda({ estilo: c.slug })} className="inline-flex rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 font-medium text-white hover:border-tropical hover:text-tropical">{c.name}</Link>
               </li>
             ))}
           </ul>
 
-          <dl className="mt-auto grid grid-cols-3 gap-4 pt-10">
+          <dl className="mt-auto flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-6 font-mono text-[12.5px] text-white/60">
             {[
               [week, "eventos en 7 días"],
               [clubCount, "discotecas"],
               ["7/7", "noches a la semana"],
             ].map(([v, k]) => (
-              <div key={k} className="rounded-2xl border border-line bg-bg/80 p-4">
-                <dd className="font-display text-3xl font-extrabold text-accent">{v}</dd>
-                <dt className="mt-1 text-[12px] text-muted">{k}</dt>
+              <div key={k} className="flex items-baseline gap-1.5">
+                <dd className="text-[15px] font-medium text-tropical">{v}</dd>
+                <dt>{k}</dt>
               </div>
             ))}
           </dl>
@@ -93,7 +97,7 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
         {e && (
           <figure className="relative">
             <Link href={routes.event(e.slug)} className="group block">
-              <Cover photo={e.photo} hue={e.hue} priority alt="" className="aspect-[4/5] rounded-3xl shadow-xl shadow-accent/10">
+              <Cover photo={e.photo} hue={e.hue} priority alt="" className="aspect-[4/5] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
                 <div className="absolute left-4 top-4 flex gap-1.5">
                   <span className="rounded-full bg-tropical px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-tropical-ink">Destacado</span>
@@ -111,13 +115,13 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
             {featured.length > 1 && (
               <div className="mt-4 flex items-center justify-between">
                 <div className="flex gap-1.5" aria-hidden>
-                  {featured.map((f, k) => <span key={f.slug} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-accent" : "w-1.5 bg-line-strong"}`} />)}
+                  {featured.map((f, k) => <span key={f.slug} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-tropical" : "w-1.5 bg-white/25"}`} />)}
                 </div>
                 <div className="flex gap-2">
-                  <button type="button" aria-label="Destacado anterior" onClick={() => setI((x) => (x - 1 + featured.length) % featured.length)} className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong hover:border-accent hover:text-accent">
+                  <button type="button" aria-label="Destacado anterior" onClick={() => setI((x) => (x - 1 + featured.length) % featured.length)} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white hover:border-tropical hover:text-tropical">
                     <ArrowLeft className="h-4 w-4" />
                   </button>
-                  <button type="button" aria-label="Destacado siguiente" onClick={() => setI((x) => (x + 1) % featured.length)} className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-on-accent hover:bg-accent-hover">
+                  <button type="button" aria-label="Destacado siguiente" onClick={() => setI((x) => (x + 1) % featured.length)} className="flex h-10 w-10 items-center justify-center rounded-full bg-tropical text-tropical-ink hover:bg-tropical-hover">
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>

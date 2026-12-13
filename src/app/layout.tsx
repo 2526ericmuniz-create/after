@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { Figtree, JetBrains_Mono, Unbounded } from "next/font/google";
 import { BottomNav, TopNav } from "@/components/nav";
 import { Logo } from "@/components/logo";
 import { SITE, routes } from "@/config/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["500", "600", "700", "800"], display: "swap" });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"], display: "swap" });
+const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "es_ES", siteName: SITE.name },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#160E33", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const FOOTER_LINKS: [string, string][] = [
   [routes.agenda(), "Agenda"],
@@ -31,7 +31,7 @@ const FOOTER_LINKS: [string, string][] = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${inter.variable} ${outfit.variable} ${mono.variable} h-full antialiased`}>
+    <html lang="es" className={`${figtree.variable} ${unbounded.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <div className="flex min-h-dvh flex-col">
           <p className="bg-accent px-4 py-1.5 text-center text-[12px] font-medium text-on-accent">
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 ))}
               </nav>
             </div>
-            <p className="border-t border-line px-4 py-4 text-center text-xs text-faint">© 2026 ORIVEXY NIGHTS · {SITE.city}</p>
+            <p className="border-t border-line px-4 py-4 text-center text-xs text-faint">© 2026 AFTER · {SITE.city}</p>
           </footer>
           <BottomNav />
         </div>

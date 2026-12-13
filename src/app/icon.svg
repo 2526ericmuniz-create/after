@@ -1,16 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="0.55" stop-color="#5b21b6"/>
-      <stop offset="1" stop-color="#12d18e"/>
-    </linearGradient>
-    <mask id="m">
-      <rect width="64" height="64" fill="#fff"/>
-      <circle cx="40" cy="25" r="14.5" fill="#000"/>
-    </mask>
-  </defs>
-  <rect width="64" height="64" rx="17" fill="url(#g)"/>
-  <circle cx="30.5" cy="34" r="17.5" fill="#fff" mask="url(#m)"/>
-  <path d="M44.5 16.5l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AFTER">
+<defs>
+ <linearGradient id="bgi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160E33"/><stop offset=".6" stop-color="#3F178F"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+ <radialGradient id="gli"><stop offset="0" stop-color="#12D18E" stop-opacity=".38"/><stop offset="1" stop-color="#12D18E" stop-opacity="0"/></radialGradient>
+ <clipPath id="ci"><rect width="512" height="512" rx="118"/></clipPath>
+</defs>
+<g clip-path="url(#ci)">
+ <rect width="512" height="512" fill="url(#bgi)"/><path d="M112,102 C114.56,115.44 114.56,115.44 128,118 C114.56,120.56 114.56,120.56 112,134 C109.44,120.56 109.44,120.56 96,118 C109.44,115.44 109.44,115.44 112,102Z" fill="#C9B6FF" opacity=".75"/><path d="M404,165 C405.76,174.24 405.76,174.24 415,176 C405.76,177.76 405.76,177.76 404,187 C402.24,177.76 402.24,177.76 393,176 C402.24,174.24 402.24,174.24 404,165Z" fill="#C9B6FF" opacity=".55"/><circle cx="256" cy="352" r="150" fill="url(#gli)"/>
+ <path d="M112,560 L256,112 L400,560" fill="none" stroke="#fff" stroke-width="84" stroke-linejoin="round"/>
+</g>
+<path d="M256,294 C265.28,342.72 265.28,342.72 314,352 C265.28,361.28 265.28,361.28 256,410 C246.72,361.28 246.72,361.28 198,352 C246.72,342.72 246.72,342.72 256,294Z" fill="#12D18E"/>
 </svg>

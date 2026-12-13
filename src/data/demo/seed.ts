@@ -54,7 +54,7 @@ export const CLUBS: Club[] = RAW_CLUBS.map((c, i) => {
     hue: c.hue,
     min_age: c.min,
     categories: c.cats,
-    description: `${name} es una discoteca FICTICIA creada para mostrar ORIVEXY NIGHTS: ${c.vibe}, en ${c.area}. Ninguno de estos datos describe un local real.`,
+    description: `${name} es una discoteca FICTICIA creada para mostrar AFTER: ${c.vibe}, en ${c.area}. Ninguno de estos datos describe un local real.`,
     access: `${defaultAccessText(c.min)} (Condiciones de demostración)`,
     website: "https://example.com",
     instagram: slugify(name).replace(/-/g, ""),

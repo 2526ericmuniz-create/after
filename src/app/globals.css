@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ORIVEXY NIGHTS — sistema visual.
+/* AFTER — sistema visual.
    Fondo blanco brillante, morado como color de marca y verde tropical como acento. */
 :root {
   --bg: #ffffff;
@@ -10,6 +10,8 @@
   --line: rgb(24 14 56 / 0.1);
   --line-strong: rgb(24 14 56 / 0.2);
   --text: #160e33;
+  --night: #160e33;
+  --night-2: #3f178f;
   --muted: #5a5375;
   --faint: #8a84a3;
 
@@ -40,6 +42,8 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-text: var(--text);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
@@ -54,8 +58,8 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-figtree), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 6px;
@@ -69,8 +73,8 @@
 /* Titulares */
 .font-display {
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 /* Títulos recortados en una línea: espacio extra para que no se corten las tildes (É, Á…) */
 .font-display.truncate {
@@ -79,7 +83,7 @@
 
 /* Texto con degradado de marca (morado → verde) */
 .text-brand {
-  background: linear-gradient(100deg, var(--accent) 10%, #3b82f6 55%, var(--tropical) 95%);
+  background: linear-gradient(100deg, #9b6bff 5%, var(--tropical) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

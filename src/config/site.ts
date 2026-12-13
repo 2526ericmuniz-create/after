@@ -1,7 +1,7 @@
 /** Configuración general de la web: nombre, rutas y recursos estáticos. */
 
 export const SITE = {
-  name: "ORIVEXY NIGHTS",
+  name: "AFTER",
   city: "Barcelona",
   description: "Agenda de discotecas y eventos en Barcelona: qué hay esta noche, por día, estilo y zona, con mapa y favoritos.",
 } as const;

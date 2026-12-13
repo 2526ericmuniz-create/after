@@ -60,14 +60,14 @@ export function Badge({ children, tone = "default", className }: { children: Rea
   );
 }
 
-/** Edad mínima. +18 en oscuro, +16 en verde tropical. */
+/** Edad mínima como «sello de puerta»: +18 en tinta de noche, +16 en menta. */
 export function AgeBadge({ age, className }: { age: number; className?: string }) {
   return (
     <span
       title={ageTitle(age)}
       className={cn(
-        "inline-flex items-center rounded-full px-2 py-0.5 text-[11.5px] font-bold tabular-nums",
-        isAdultOnly(age) ? "bg-text text-white ring-1 ring-white/30" : "bg-tropical text-tropical-ink",
+        "inline-flex items-center rounded-[5px] px-1.5 py-[3px] font-mono text-[11px] font-medium leading-none tracking-tight tabular-nums",
+        isAdultOnly(age) ? "bg-night text-white ring-1 ring-white/35" : "bg-tropical text-tropical-ink ring-1 ring-tropical-ink/15",
         className,
       )}
     >

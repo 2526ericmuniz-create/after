@@ -1,4 +1,4 @@
-# ORIVEXY NIGHTS
+# AFTER
 
 Web para descubrir discotecas y eventos en Barcelona. Versión pública estática, publicada en GitHub Pages, sin inicio de sesión.
 
