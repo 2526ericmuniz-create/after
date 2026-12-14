@@ -3,20 +3,21 @@ import { MapPin } from "lucide-react";
 import { Section } from "@/components/section";
 import { Cover } from "@/components/cover";
 import { routes } from "@/config/site";
+import { cn } from "@/lib/utils";
 import type { Category, Club, EventItem } from "@/domain/types";
 
 /** Dos formas de buscar plan: por lo que quieres escuchar y por dónde quieres estar. */
-export function Styles({ events, categories, clubs }: { events: EventItem[]; categories: Category[]; clubs: Club[] }) {
+export function Styles({ events, categories, clubs, dark }: { events: EventItem[]; categories: Category[]; clubs: Club[]; /** Dentro de una franja de color. */ dark?: boolean }) {
   const districts = [...new Set(clubs.map((c) => c.district))]
     .map((d) => ({ d, n: events.filter((e) => e.clubData.district === d).length }))
     .filter((x) => x.n > 0)
     .sort((a, b) => b.n - a.n);
 
   return (
-    <Section id="estilos" title="Encuentra tu plan" intro="Por lo que quieres escuchar o por dónde quieres estar.">
+    <Section id="estilos" title="Encuentra tu plan" intro="Por lo que quieres escuchar o por dónde quieres estar." tone={dark ? "dark" : "light"} flush={dark}>
       <div className="grid gap-10 lg:grid-cols-[1fr_17rem] lg:gap-12">
         <div>
-          <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wide text-muted">Por estilo</h3>
+          <h3 className={cn("mb-4 text-[13px] font-semibold uppercase tracking-wide", dark ? "text-white/70" : "text-muted")}>Por estilo</h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {categories.map((c) => {
               const count = events.filter((e) => e.category === c.slug).length;
@@ -35,14 +36,14 @@ export function Styles({ events, categories, clubs }: { events: EventItem[]; cat
           </div>
         </div>
         <div>
-          <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-wide text-muted">Por barrio</h3>
-          <ul className="divide-y divide-line border-y border-line">
+          <h3 className={cn("mb-4 text-[13px] font-semibold uppercase tracking-wide", dark ? "text-white/70" : "text-muted")}>Por barrio</h3>
+          <ul className={cn("divide-y border-y", dark ? "divide-white/15 border-white/15" : "divide-line border-line")}>
             {districts.map(({ d, n }) => (
               <li key={d}>
-                <Link href={routes.agenda({ zona: d })} className="group flex items-center gap-3 py-3 text-[15px] hover:text-accent">
-                  <MapPin className="h-4 w-4 shrink-0 text-tropical-text" aria-hidden />
+                <Link href={routes.agenda({ zona: d })} className={cn("group flex items-center gap-3 py-3 text-[15px]", dark ? "hover:text-tropical" : "hover:text-accent")}>
+                  <MapPin className={cn("h-4 w-4 shrink-0", dark ? "text-tropical" : "text-tropical-text")} aria-hidden />
                   <span className="flex-1 font-medium">{d}</span>
-                  <span className="font-mono text-[12px] text-muted group-hover:text-accent">{n}</span>
+                  <span className={cn("font-mono text-[12px]", dark ? "text-white/65" : "text-muted group-hover:text-accent")}>{n}</span>
                 </Link>
               </li>
             ))}

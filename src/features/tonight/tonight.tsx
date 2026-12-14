@@ -6,7 +6,7 @@ import { nightYmd } from "@/domain/night";
 import type { EventItem } from "@/domain/types";
 
 /** Eventos de esta noche (o de la próxima noche con eventos). */
-export function Tonight({ events, now }: { events: EventItem[]; now: Date }) {
+export function Tonight({ events, now, flush }: { events: EventItem[]; now: Date; flush?: boolean }) {
   const night = nightYmd(now);
   let list = events.filter((e) => nightYmd(e.starts_at) === night);
   let title = "Esta noche";
@@ -19,6 +19,7 @@ export function Tonight({ events, now }: { events: EventItem[]; now: Date }) {
   return (
     <Section
       id="esta-noche"
+      flush={flush}
       title={title}
       intro={`${fmtDate(list[0].starts_at, { weekday: "long", day: "numeric", month: "long" })}. Con cuenta atrás para lo que empieza en las próximas horas.`}
       more={{ href: routes.agenda({ dia: ymd }), label: "Ver la noche completa" }}
