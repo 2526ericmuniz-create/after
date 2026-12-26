@@ -28,12 +28,12 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
   const weekend = nextWeekendNight(now);
   const headline = (
     <>
-      Qué hay
+      <span className="relative -top-[0.2em]">¿</span>Dónde
       <br />
-      esta noche
+      salimos hoy?
     </>
   );
-  const h1 = "font-display text-center text-[clamp(2.5rem,8.2vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.03em]";
+  const h1 = "font-display text-center text-[clamp(4rem,12vw,8.5rem)] font-extrabold uppercase leading-[1.12] tracking-[-0.03em]";
 
   return (
     <section id="inicio" aria-labelledby="hero-t" className="relative overflow-hidden">
@@ -47,12 +47,12 @@ export function Hero({ events, now, categories, clubCount }: { events: EventItem
       {/* Línea del horizonte: el fondo cambia justo en el centro del titular */}
       <div className="bg-[linear-gradient(180deg,var(--surface)_50%,#160E33_50%)]">
         <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-          <h1 id="hero-t" className={`${h1} text-night [clip-path:inset(0_0_50%_0)]`}>{headline}</h1>
-          <p aria-hidden className={`${h1} absolute inset-x-4 top-6 text-white [clip-path:inset(50%_0_0_0)] sm:inset-x-6 sm:top-8`}>{headline}</p>
+          <h1 id="hero-t" className={`${h1} text-night [clip-path:inset(-30%_0_50%_0)]`}>{headline}</h1>
+          <p aria-hidden className={`${h1} absolute inset-x-4 top-6 text-white [clip-path:inset(50%_0_-30%_0)] sm:inset-x-6 sm:top-8`}>{headline}</p>
         </div>
       </div>
 
-      <div className="relative bg-[linear-gradient(180deg,#160E33_0%,#22104F_55%,#3F178F_100%)] text-white">
+      <div className="relative bg-night text-white">
         <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
           {[[8, 14, 1.6], [22, 70, 1.1], [41, 9, 1.2], [57, 28, 0.9], [88, 12, 1.5], [94, 62, 1], [70, 86, 1.2]].map(([x, y, r]) => (
             <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={r} fill="#C9B6FF" opacity="0.55" />

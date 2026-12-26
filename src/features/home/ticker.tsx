@@ -12,7 +12,7 @@ export function Ticker({ events }: { events: EventItem[] }) {
       <span className="font-mono text-[12px] opacity-80">{fmtEventDate(e.starts_at)} {fmtTime(e.starts_at)}</span>
       <span className="font-display text-lg font-bold">{e.title}</span>
       <span className="text-[13px] opacity-80">@ {e.clubData.name}</span>
-      <span aria-hidden className="pl-3 opacity-60">✦</span>
+      <span aria-hidden className="pl-3 opacity-60">/</span>
     </Link>
   ));
   return (

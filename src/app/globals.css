@@ -58,22 +58,22 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-unbounded), var(--font-figtree), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gothic), var(--font-franklin), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 22px;
-  --radius-3xl: 28px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
 }
 
 /* Titulares */
 .font-display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 400 !important;
+  letter-spacing: 0.002em !important;
   line-height: 1.08;
 }
 /* Títulos recortados en una línea: espacio extra para que no se corten las tildes (É, Á…) */

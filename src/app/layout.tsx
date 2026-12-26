@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Figtree, JetBrains_Mono, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Libre_Franklin } from "next/font/google";
+import localFont from "next/font/local";
 import { BottomNav, TopNav } from "@/components/nav";
 import { Wordmark } from "@/components/logo";
 import { SITE, routes } from "@/config/site";
 import "./globals.css";
 
-const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"], display: "swap" });
-const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800"], display: "swap" });
+const franklin = Libre_Franklin({ variable: "--font-franklin", subsets: ["latin", "latin-ext"], display: "swap" });
+// League Gothic es muy estrecha: size-adjust la iguala en tamaño con el resto de la escala.
+const gothic = localFont({ src: "./fonts/league-gothic.woff2", variable: "--font-gothic", display: "swap", declarations: [{ prop: "size-adjust", value: "128%" }] });
 const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -31,7 +33,7 @@ const FOOTER_LINKS: [string, string][] = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${figtree.variable} ${unbounded.variable} ${mono.variable} h-full antialiased`}>
+    <html lang="es" className={`${franklin.variable} ${gothic.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <div className="flex min-h-dvh flex-col">
           <p className="bg-accent px-4 py-1.5 text-center text-[12px] font-medium text-on-accent">
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <footer className="bg-night text-white">
             <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-16 sm:px-6 md:grid-cols-[1fr_auto]">
               <div className="space-y-4">
-                <Wordmark height={44} className="text-white" />
+                <Wordmark height={84} dark />
                 <p className="max-w-sm text-[15px] leading-relaxed text-white/65">La agenda de la noche de {SITE.city}. Versión de demostración: los locales y eventos no son reales.</p>
               </div>
               <nav className="grid grid-cols-2 gap-x-12 gap-y-2.5 text-[15px] text-white/70" aria-label="Pie de página">
